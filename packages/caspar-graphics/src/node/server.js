@@ -52,7 +52,7 @@ const watcher = chokidar.watch(
   },
 )
 
-export async function createServer({ name, mode, host = 'localhost' }) {
+export async function createServer({ name, mode, host = 'localhost', port }) {
   // Start a vite server for the user's templates.
   const templatesPort = await getPort()
   const templatesConfig = {
@@ -98,8 +98,9 @@ export async function createServer({ name, mode, host = 'localhost' }) {
       outDir: paths.ownClientDist,
     },
     [mode === 'dev' ? 'server' : 'preview']: {
-      host: true,
-      port: 8080,
+      host: host === 'localhost' ? '127.0.0.1' : host,
+      port: port ? Number(port) : 8080,
+      strictPort: port != null,
       open: '/',
       proxy: {
         '^/templates/.+': {
