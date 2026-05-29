@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -26,7 +26,7 @@
 
       const timeline = gsap.timeline({ paused: true })
 
-      window.update = raw => {
+      window.update = (raw) => {
         const data = parse(raw)
 
         if (data && data.name) {
@@ -48,6 +48,6 @@
           .reverse()
       }
     </script>
-    <div id="name" style="opacity: 0;" />
+    <div id="name" style="opacity: 0" />
   </body>
 </html>

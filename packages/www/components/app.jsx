@@ -10,20 +10,20 @@ const templates = [
     manifest: {
       previewData: {
         'Thierry Henry': {
-          name: 'Thierry Henry'
+          name: 'Thierry Henry',
         },
         'Dennis Bergkamp': {
-          name: 'Dennis Bergkamp'
-        }
+          name: 'Dennis Bergkamp',
+        },
       },
       schema: {
         name: {
           type: 'string',
-          label: 'Name'
-        }
-      }
-    }
-  }
+          label: 'Name',
+        },
+      },
+    },
+  },
 ]
 
 export function App() {
@@ -32,13 +32,17 @@ export function App() {
   useEffect(() => {
     async function getTemplates() {
       try {
-        const data = await fetch('/examples/data.json').then(res => res.json())
+        const data = await fetch('/examples/data.json').then((res) =>
+          res.json(),
+        )
         const templates = await Promise.all(
-          data.templates.map(async name => {
+          data.templates.map(async (name) => {
             const src = `/examples/${name}`
-            const manifest = await fetch(src + '/manifest.json').then(res => res.json())
+            const manifest = await fetch(src + '/manifest.json').then((res) =>
+              res.json(),
+            )
             return { name, src, manifest }
-          })
+          }),
         )
         setTemplates(templates)
       } catch (err) {

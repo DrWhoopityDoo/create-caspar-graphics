@@ -8,11 +8,22 @@ import styles from './index.module.css'
 
 <div className="home-content">
   <div className="content-container">
-    <h1 className="headline">Make HTML graphics <br className='sm:block hidden'/>for CasparCG</h1>
-    <p className="subtitle">Enhance your workflow by seamlessly building, organizing, <br className='sm:block hidden'/>and testing graphics in one streamlined tool.</p>
+    <h1 className="headline">
+      Make HTML graphics <br className="sm:block hidden" />
+      for CasparCG
+    </h1>
     <p className="subtitle">
-      <Link className={styles.cta} href="/docs">Get Started <span>→</span></Link>
-      <Link className={styles.cta} href="/examples">View Examples</Link>
+      Enhance your workflow by seamlessly building, organizing,{' '}
+      <br className="sm:block hidden" />
+      and testing graphics in one streamlined tool.
+    </p>
+    <p className="subtitle">
+      <Link className={styles.cta} href="/docs">
+        Get Started <span>→</span>
+      </Link>
+      <Link className={styles.cta} href="/examples">
+        View Examples
+      </Link>
     </p>
     <div className={styles.app}>
       <App />
@@ -21,8 +32,8 @@ import styles from './index.module.css'
   <style jsx>{`
     .content-container {
       max-width: 80rem;
-      padding-left: max(env(safe-area-inset-left),1.5rem);
-      padding-right: max(env(safe-area-inset-right),1.5rem);
+      padding-left: max(env(safe-area-inset-left), 1.5rem);
+      padding-right: max(env(safe-area-inset-right), 1.5rem);
       margin: 0 auto;
     }
     .headline {
@@ -31,17 +42,17 @@ import styles from './index.module.css'
       font-size: min(4.375rem, max(8vw, 2.5rem));
       font-weight: 700;
       font-feature-settings: initial;
-      letter-spacing: -.12rem;
+      letter-spacing: -0.12rem;
       margin-left: -0.2rem;
       margin-top: 3.4rem;
       line-height: 1.1;
-      background-image: linear-gradient(146deg,#000,#757a7d);
+      background-image: linear-gradient(146deg, #000, #757a7d);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     :global(.dark) .headline {
-      background-image: linear-gradient(146deg,#fff,#757a7d);
+      background-image: linear-gradient(146deg, #fff, #757a7d);
     }
     .home-content p {
       margin-top: 1em;
@@ -59,7 +70,7 @@ import styles from './index.module.css'
     }
     @media screen and (max-width: 1200px) {
       .headline {
-        letter-spacing: -.08rem;
+        letter-spacing: -0.08rem;
       }
     }
   `}</style>

@@ -14,18 +14,16 @@ Call `useCaspar` at the top level of your component to get access to `data` and 
 import { useCaspar } from '@nxtedition/graphics-kit'
 
 function MyGraphic() {
-  const { 
-    data, 
-    state, 
-    isPlaying, 
-    isStopped, 
-    safeToRemove 
-  } = useCaspar({ trim: true, removeDelay: 1 })
+  const { data, state, isPlaying, isStopped, safeToRemove } = useCaspar({
+    trim: true,
+    removeDelay: 1,
+  })
   // ...
 }
 ```
 
 ### Parameters
+
 - **optional** `options`: An object with options for this graphic instance:
   - **optional** `trim` (default: `true`): A boolean. If true, all strings inside `data` will be
     trimmed.
@@ -35,6 +33,7 @@ function MyGraphic() {
 ### Returns
 
 `useCaspar` returns an object with:
+
 - `data`: An object containing all data sent to the `update` function.
 - `state`: A constant representing the current [State](/docs/states).
 - `isPlaying`: A boolean. True if `state === States.playing`.
@@ -55,9 +54,7 @@ import { useCaspar } from '@nxtedition/graphics-kit'
 function MyGraphic() {
   const { data } = useCaspar()
 
-  return (
-    <div>{data.name}</div>
-  )
+  return <div>{data.name}</div>
 }
 ```
 
@@ -72,10 +69,10 @@ function MyGraphic() {
   const { data, isPlaying } = useCaspar({ removeDelay: 0.5 })
 
   return (
-    <div 
+    <div
       style={{
         opacity: isPlaying ? 1 : 0,
-        transition: 'opacity 0.5s ease'
+        transition: 'opacity 0.5s ease',
       }}
     >
       {data.name}
@@ -83,4 +80,3 @@ function MyGraphic() {
   )
 }
 ```
-

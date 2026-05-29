@@ -19,11 +19,11 @@
   transition: 0.2s background ease;
 }
 
-.checkbox:hover { 
+.checkbox:hover {
   background-color: var(--neutral10);
 }
 
-.checkbox:focus-visible { 
+.checkbox:focus-visible {
   box-shadow: 0 0 0 2px var(--neutral7);
 }
 

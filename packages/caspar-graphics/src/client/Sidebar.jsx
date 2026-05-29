@@ -15,13 +15,20 @@ import {
   MenuRadioGroup,
   MenuRadioItem,
   MenuLabel,
-  MenuSeparator
+  MenuSeparator,
 } from './Menu'
 import { TopSettings, BottomSettings } from './Settings'
 import { JsonEditor } from './JsonEditor'
 import * as Tabs from '@radix-ui/react-tabs'
 
-export const Sidebar = ({ state, dispatch, settings, onSettingsChange, projectState, onProjectStateChange }) => {
+export const Sidebar = ({
+  state,
+  dispatch,
+  settings,
+  onSettingsChange,
+  projectState,
+  onProjectStateChange,
+}) => {
   const { templates } = state
 
   // TODO:
@@ -50,7 +57,7 @@ export const Sidebar = ({ state, dispatch, settings, onSettingsChange, projectSt
       {settings.showSidebar && (
         <>
           <div className={styles.templates}>
-            {templates?.map(template => (
+            {templates?.map((template) => (
               <Template
                 key={template.name}
                 showJson={settings.showJson}
@@ -94,7 +101,7 @@ const Template = ({
   onProjectStateChange,
   enabled,
   open,
-  tab = 'data'
+  tab = 'data',
 }) => {
   const [pending, setPending] = useState()
   const currentPreset = presets?.find(([key]) => key === preset)
@@ -128,10 +135,10 @@ const Template = ({
         <Switch
           disabled={!enabled}
           checked={show && enabled}
-          onChange={checked => {
+          onChange={(checked) => {
             dispatch({
               type: checked ? 'show' : 'hide',
-              template: name
+              template: name,
             })
           }}
         />
@@ -140,7 +147,7 @@ const Template = ({
         <Tabs.Root
           className={styles.tabs}
           value={tab}
-          onValueChange={tab => {
+          onValueChange={(tab) => {
             dispatch({ type: 'select-tab', template: name, tab })
           }}
         >
@@ -166,7 +173,7 @@ const Template = ({
                     dispatch({
                       type: 'caspar-update',
                       template: name,
-                      data: currentData
+                      data: currentData,
                     })
                     setPending(null)
                   }}
@@ -183,14 +190,14 @@ const Template = ({
                         <MenuLabel>Presets</MenuLabel>
                         <MenuRadioGroup
                           value={preset}
-                          onValueChange={key => {
+                          onValueChange={(key) => {
                             dispatch({
                               type: 'preset-change',
                               template: name,
-                              preset: key
+                              preset: key,
                             })
                             setPending(
-                              presets.find(preset => preset[0] === key)?.[1]
+                              presets.find((preset) => preset[0] === key)?.[1],
                             )
                           }}
                         >
@@ -209,7 +216,7 @@ const Template = ({
                           currentPreset != null &&
                           currentData != null &&
                           JSON.stringify(currentPreset[1]) ===
-                          JSON.stringify(currentData)
+                            JSON.stringify(currentData)
                         }
                         onSelect={() => {
                           setPending(presets[0][1])
@@ -236,21 +243,23 @@ const Template = ({
           <Tabs.Content className={styles.tabContent} value="data">
             <form
               className={styles.data}
-              onKeyDown={evt => {
+              onKeyDown={(evt) => {
                 if (
                   (evt.key === 's' && evt.metaKey) ||
-                  (!showJson && evt.key === 'Enter' && evt.target.tagName !== 'TEXTAREA')
+                  (!showJson &&
+                    evt.key === 'Enter' &&
+                    evt.target.tagName !== 'TEXTAREA')
                 ) {
                   evt.preventDefault()
 
                   dispatch({
                     type: 'caspar-update',
                     template: name,
-                    data: pending || data
+                    data: pending || data,
                   })
                 }
               }}
-              onSubmit={evt => {
+              onSubmit={(evt) => {
                 evt.preventDefault()
               }}
             >
@@ -258,7 +267,7 @@ const Template = ({
                 <JsonEditor value={currentData || {}} onChange={setPending} />
               ) : (
                 Object.entries(schema).map(([key, property]) => {
-                  const onChange = value => {
+                  const onChange = (value) => {
                     setPending({ ...currentData, [key]: value })
                   }
 
@@ -269,7 +278,7 @@ const Template = ({
                     id: key,
                     label: property.label ?? key,
                     value,
-                    onChange
+                    onChange,
                   }
 
                   if (type === 'boolean') {
@@ -292,15 +301,17 @@ const Template = ({
           {hasImages && (
             <Tabs.Content className={styles.tabContent} value="image">
               <div className={styles.images}>
-                {previewImages.map(url => (
+                {previewImages.map((url) => (
                   <button
                     key={url}
                     className={styles.imageToggle}
-                    data-active={projectState.image?.url === url ? true : undefined}
+                    data-active={
+                      projectState.image?.url === url ? true : undefined
+                    }
                     onClick={() => {
-                      onProjectStateChange(state => ({
+                      onProjectStateChange((state) => ({
                         ...state,
-                        image: state.image?.url === url ? null : { url }
+                        image: state.image?.url === url ? null : { url },
                       }))
                     }}
                   >
@@ -323,7 +334,7 @@ const Template = ({
                         type: 'preset-change',
                         template: name,
                         preset: key,
-                        update: true
+                        update: true,
                       })
                     }}
                   >

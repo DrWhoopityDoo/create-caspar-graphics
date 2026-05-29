@@ -7,7 +7,7 @@ Motion](https://www.framer.com/motion/) for animations.
 
 ```js
 <FramerMotion mode='wait' hide={!text}>
-  <motion.div 
+  <motion.div
     initial={ y: 100 }
     animate={ y: 0 }
     exit={ y: 100 }
@@ -19,7 +19,6 @@ Motion](https://www.framer.com/motion/) for animations.
 
 ### Props
 
-- `hide`: A boolean that can be used to hide the graphic when certain conditions aren't met. 
+- `hide`: A boolean that can be used to hide the graphic when certain conditions aren't met.
 - `mode` (`"sync" | "wait" | "popLayout"`): Decides how entering and exiting children will behave.
   See full [docs at Framer Motion](https://www.framer.com/motion/animate-presence/###mode).
-

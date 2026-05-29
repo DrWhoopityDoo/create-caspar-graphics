@@ -14,7 +14,7 @@ import {
   magenta,
   red,
   reset,
-  yellow
+  yellow,
 } from 'kolorist'
 
 // Avoids autoconversion to number of the project name by defining that the args
@@ -31,19 +31,19 @@ const FRAMEWORKS = [
       {
         name: 'react-framer-motion',
         display: 'Framer Motion',
-        color: magenta
+        color: magenta,
       },
       {
         name: 'react-gsap',
         display: 'GSAP (Greensock)',
-        color: lightGreen
+        color: lightGreen,
       },
       {
         name: 'react',
         display: 'Bare',
-        color: yellow
-      }
-    ]
+        color: yellow,
+      },
+    ],
   },
   {
     name: 'vanilla',
@@ -53,18 +53,18 @@ const FRAMEWORKS = [
       {
         name: 'vanilla',
         display: 'JavaScript',
-        color: yellow
-      }
-    ]
-  }
+        color: yellow,
+      },
+    ],
+  },
 ]
 
 const TEMPLATES = FRAMEWORKS.map(
-  f => (f.variants && f.variants.map(v => v.name)) || [f.name]
+  (f) => (f.variants && f.variants.map((v) => v.name)) || [f.name],
 ).reduce((a, b) => a.concat(b), [])
 
 const renameFiles = {
-  _gitignore: '.gitignore'
+  _gitignore: '.gitignore',
 }
 
 const defaultTargetDir = 'caspar-graphics-project'
@@ -87,9 +87,9 @@ async function init() {
           name: 'projectName',
           message: reset('Project name:'),
           initial: defaultTargetDir,
-          onState: state => {
+          onState: (state) => {
             targetDir = formatTargetDir(state.value) || defaultTargetDir
-          }
+          },
         },
         {
           type: () =>
@@ -99,7 +99,7 @@ async function init() {
             (targetDir === '.'
               ? 'Current directory'
               : `Target directory "${targetDir}"`) +
-            ` is not empty. Remove existing files and continue?`
+            ` is not empty. Remove existing files and continue?`,
         },
         {
           type: (_, { overwrite }) => {
@@ -108,15 +108,15 @@ async function init() {
             }
             return null
           },
-          name: 'overwriteChecker'
+          name: 'overwriteChecker',
         },
         {
           type: () => (isValidPackageName(getProjectName()) ? null : 'text'),
           name: 'packageName',
           message: reset('Package name:'),
           initial: () => toValidPackageName(getProjectName()),
-          validate: dir =>
-            isValidPackageName(dir) || 'Invalid package.json name'
+          validate: (dir) =>
+            isValidPackageName(dir) || 'Invalid package.json name',
         },
         {
           type:
@@ -125,38 +125,38 @@ async function init() {
           message:
             typeof argTemplate === 'string' && !TEMPLATES.includes(argTemplate)
               ? reset(
-                  `"${argTemplate}" isn't a valid template. Please choose from below: `
+                  `"${argTemplate}" isn't a valid template. Please choose from below: `,
                 )
               : reset('Select a framework:'),
           initial: 0,
-          choices: FRAMEWORKS.map(framework => {
+          choices: FRAMEWORKS.map((framework) => {
             const frameworkColor = framework.color
             return {
               title: frameworkColor(framework.display || framework.name),
-              value: framework
+              value: framework,
             }
-          })
+          }),
         },
         {
-          type: framework =>
+          type: (framework) =>
             framework && framework.variants ? 'select' : null,
           name: 'variant',
           message: reset('Select a variant:'),
-          choices: framework =>
-            framework.variants.map(variant => {
+          choices: (framework) =>
+            framework.variants.map((variant) => {
               const variantColor = variant.color
               return {
                 title: variantColor(variant.display || variant.name),
-                value: variant.name
+                value: variant.name,
               }
-            })
-        }
+            }),
+        },
       ],
       {
         onCancel: () => {
           throw new Error(red('✖') + ' Operation cancelled')
-        }
-      }
+        },
+      },
     )
   } catch (cancelled) {
     console.log(cancelled.message)
@@ -185,7 +185,7 @@ async function init() {
   const templateDir = path.resolve(
     fileURLToPath(import.meta.url),
     '..',
-    `template-${template}`
+    `template-${template}`,
   )
 
   console.log({ templateDir })
@@ -200,12 +200,12 @@ async function init() {
   }
 
   const files = fs.readdirSync(templateDir)
-  for (const file of files.filter(f => f !== 'package.json')) {
+  for (const file of files.filter((f) => f !== 'package.json')) {
     write(file)
   }
 
   const pkg = JSON.parse(
-    fs.readFileSync(path.join(templateDir, `package.json`), 'utf-8')
+    fs.readFileSync(path.join(templateDir, `package.json`), 'utf-8'),
   )
 
   pkg.name = packageName || getProjectName()
@@ -244,7 +244,7 @@ function copy(src, dest) {
 
 function isValidPackageName(projectName) {
   return /^(?:@[a-z\d\-*~][a-z\d\-*._~]*\/)?[a-z\d\-~][a-z\d\-._~]*$/.test(
-    projectName
+    projectName,
   )
 }
 
@@ -289,10 +289,10 @@ function pkgFromUserAgent(userAgent) {
   const pkgSpecArr = pkgSpec.split('/')
   return {
     name: pkgSpecArr[0],
-    version: pkgSpecArr[1]
+    version: pkgSpecArr[1],
   }
 }
 
-init().catch(e => {
+init().catch((e) => {
   console.error(e)
 })

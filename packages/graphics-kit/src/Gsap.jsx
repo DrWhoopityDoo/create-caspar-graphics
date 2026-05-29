@@ -1,9 +1,18 @@
-import React, { useEffect, useLayoutEffect, useState, forwardRef, useImperativeHandle } from 'react'
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useState,
+  forwardRef,
+  useImperativeHandle,
+} from 'react'
 import { gsap } from 'gsap'
 import { States } from './constants'
 import { useCaspar } from './use-caspar'
 
-export const GsapTimeline = forwardRef(function GsapTimeline({ children, hide, wait = hide, onPlay, onStop }, forwardedRef) {
+export const GsapTimeline = forwardRef(function GsapTimeline(
+  { children, hide, wait = hide, onPlay, onStop },
+  forwardedRef,
+) {
   const [timeline] = useState(gsap.timeline({ paused: true }))
   const { state, isStopped, safeToRemove } = useCaspar()
   const [didShow, setDidShow] = useState(false)

@@ -3,7 +3,7 @@ import {
   render,
   SplitText,
   GsapTimeline,
-  useCasparData
+  useCasparData,
 } from '@nxtedition/graphics-kit'
 import './style.css'
 
@@ -13,11 +13,11 @@ const SplitTextExample = () => {
   return (
     <GsapTimeline
       hide={!text}
-      onPlay={timeline => {
+      onPlay={(timeline) => {
         timeline
           .from('.container', {
             opacity: 0,
-            y: 70
+            y: 70,
           })
           .from('.char', {
             duration: 0.8,
@@ -27,10 +27,10 @@ const SplitTextExample = () => {
             rotationX: 180,
             transformOrigin: '0% 50% -50',
             ease: 'back',
-            stagger: 0.01
+            stagger: 0.01,
           })
       }}
-      onStop={timeline => {
+      onStop={(timeline) => {
         timeline.reverse()
       }}
     >

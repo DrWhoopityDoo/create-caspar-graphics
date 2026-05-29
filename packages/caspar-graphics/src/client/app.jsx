@@ -1,4 +1,10 @@
-import React, { useState, useReducer, useEffect, Fragment, useCallback } from 'react'
+import React, {
+  useState,
+  useReducer,
+  useEffect,
+  Fragment,
+  useCallback,
+} from 'react'
 import { Screen } from './Screen'
 import { Sidebar } from './Sidebar'
 import { usePersistentValue } from './use-persistent-value'
@@ -17,7 +23,7 @@ export const ASPECT_RATIOS = {
   '16:9': '16:9',
   '9:16': '9:16',
   '4:3': '4:3',
-  '1:1': '1:1'
+  '1:1': '1:1',
 }
 
 export function App({ name, templates: initialTemplates }) {
@@ -107,34 +113,43 @@ export function App({ name, templates: initialTemplates }) {
       return
     }
 
-    socket.send(JSON.stringify({ type: 'connect', url: serverUrl, channel: serverChannel }))
+    socket.send(
+      JSON.stringify({
+        type: 'connect',
+        url: serverUrl,
+        channel: serverChannel,
+      }),
+    )
   }, [socket, serverUrl, serverChannel])
 
-  const onKeyDown = useCallback(evt => {
-    if (
-      ['INPUT', 'SELECT', 'TEXTAREA'].includes(evt.target.tagName) ||
-      evt.target.contentEditable === 'true'
-    ) {
-      return
-    }
+  const onKeyDown = useCallback(
+    (evt) => {
+      if (
+        ['INPUT', 'SELECT', 'TEXTAREA'].includes(evt.target.tagName) ||
+        evt.target.contentEditable === 'true'
+      ) {
+        return
+      }
 
-    switch (evt.key) {
-      case 'a':
-        setPersistedState((persisted) => {
-          const ratios = Object.values(ASPECT_RATIOS)
-          const index = ratios.indexOf(persisted.aspectRatio)
-          return {
-            ...persisted,
-            aspectRatio: index < ratios.length - 1 ? ratios[index + 1] : null,
-          }
-        })
-        break
-      case 'Enter':
-        dispatch({ type: 'show' })
-      case ' ':
-        break
-    }
-  }, [setPersistedState])
+      switch (evt.key) {
+        case 'a':
+          setPersistedState((persisted) => {
+            const ratios = Object.values(ASPECT_RATIOS)
+            const index = ratios.indexOf(persisted.aspectRatio)
+            return {
+              ...persisted,
+              aspectRatio: index < ratios.length - 1 ? ratios[index + 1] : null,
+            }
+          })
+          break
+        case 'Enter':
+          dispatch({ type: 'show' })
+        case ' ':
+          break
+      }
+    },
+    [setPersistedState],
+  )
 
   useEffect(() => {
     document.addEventListener('keydown', onKeyDown)

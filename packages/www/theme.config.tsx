@@ -53,7 +53,10 @@ const config: DocsThemeConfig = {
       <link rel="icon" href="/favicon.png" type="image/png" />
     </>
   ),
-  useNextSeoProps: () => ({ titleTemplate: '%s — nxt|gfx', description: 'Make HTML graphics for CasparCG' }),
+  useNextSeoProps: () => ({
+    titleTemplate: '%s — nxt|gfx',
+    description: 'Make HTML graphics for CasparCG',
+  }),
   project: {
     link: 'https://github.com/nxtedition/create-caspar-graphics',
   },

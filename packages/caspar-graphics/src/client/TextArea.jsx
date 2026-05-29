@@ -8,7 +8,7 @@ export const TextArea = ({ id, label, onChange, ...props }) => {
         className={styles.textarea}
         rows={3}
         id={id}
-        onChange={evt => {
+        onChange={(evt) => {
           onChange(evt.target.value)
         }}
         {...props}

@@ -10,8 +10,8 @@ export const useFetch = (url, { responseMethod = 'json', interval }) => {
     setLoading(true)
 
     try {
-      const data = await fetch(url, { signal }).then(res =>
-        res[responseMethod]()
+      const data = await fetch(url, { signal }).then((res) =>
+        res[responseMethod](),
       )
       setData(data)
       setError(null)
@@ -42,7 +42,7 @@ export const useFetch = (url, { responseMethod = 'json', interval }) => {
     () => {
       getData(url, { responseMethod })
     },
-    data != null && Number.isFinite(interval) ? interval * 1000 : null
+    data != null && Number.isFinite(interval) ? interval * 1000 : null,
   )
 
   return { data, isLoading, error }

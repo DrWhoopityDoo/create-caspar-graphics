@@ -4,8 +4,8 @@ import url from 'url'
 
 const __dirname = url.fileURLToPath(new URL('.', import.meta.url))
 const appDirectory = fs.realpathSync(process.cwd())
-const resolveApp = relativePath => path.resolve(appDirectory, relativePath)
-const resolveOwn = relativePath =>
+const resolveApp = (relativePath) => path.resolve(appDirectory, relativePath)
+const resolveOwn = (relativePath) =>
   path.resolve(__dirname, '../../', relativePath)
 
 export default {
@@ -17,5 +17,5 @@ export default {
   ownClientSrc: resolveOwn('./src/client'),
   ownClientDist: resolveOwn('dist'),
   ownNodeModules: resolveOwn('../../node_modules/'),
-  examplesPath: resolveOwn('../examples')
+  examplesPath: resolveOwn('../examples'),
 }

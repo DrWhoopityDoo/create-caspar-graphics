@@ -1,6 +1,6 @@
 # useCasparState
 
-`useCasparState` is React hook that lets you access the graphic's current state. 
+`useCasparState` is React hook that lets you access the graphic's current state.
 It only re-runs when the state changes.
 
 ```js
@@ -19,6 +19,7 @@ function MyGraphic() {
   // ...
 }
 ```
+
 ### Returns
 
 `useCasparState` returns a constant representing the current [State](/docs/states).
@@ -27,7 +28,7 @@ function MyGraphic() {
 
 ### Showing data sent by CasparCG
 
-Call `useCasparData` at the top level of your component to get access to all data sent to it. 
+Call `useCasparData` at the top level of your component to get access to all data sent to it.
 
 ```js
 import { useCaspar } from '@nxtedition/graphics-kit'
@@ -35,9 +36,7 @@ import { useCaspar } from '@nxtedition/graphics-kit'
 function MyGraphic() {
   const { data } = useCaspar()
 
-  return (
-    <div>{data.name}</div>
-  )
+  return <div>{data.name}</div>
 }
 ```
 
@@ -52,10 +51,10 @@ function MyGraphic() {
   const { data, isPlaying } = useCaspar({ removeDelay: 0.5 })
 
   return (
-    <div 
+    <div
       style={{
         opacity: isPlaying ? 1 : 0,
-        transition: 'opacity 0.5s ease'
+        transition: 'opacity 0.5s ease',
       }}
     >
       {data.name}

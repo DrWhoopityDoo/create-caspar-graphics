@@ -13,7 +13,7 @@ function Example() {
         borderRadius: 6,
         fontSize: 70,
         fontFamily: 'Arial',
-        overflow: 'hidden'
+        overflow: 'hidden',
       }}
     >
       Example

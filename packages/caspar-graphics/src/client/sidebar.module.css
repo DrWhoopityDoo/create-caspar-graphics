@@ -6,15 +6,15 @@
   border-right: 1px solid var(--neutral4);
 }
 
-.sidebar[data-show="false"] {
+.sidebar[data-show='false'] {
   width: 41px;
 }
 
-.sidebar[data-show="true"] {
+.sidebar[data-show='true'] {
   width: 300px;
 }
 
-.sidebar[data-show="false"] .templates {
+.sidebar[data-show='false'] .templates {
   display: none;
 }
 

@@ -11,7 +11,7 @@ const gzip = (readPath, writePath) => {
     readStream
       .pipe(zip)
       .pipe(writeStream)
-      .on('finish', err => {
+      .on('finish', (err) => {
         if (err) {
           reject(err)
         } else {

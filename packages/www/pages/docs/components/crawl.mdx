@@ -1,7 +1,7 @@
 # Crawl
 
 A component that moves items horizontally across the screen. A common use case is to create a News
-Ticker. 
+Ticker.
 
 ## Reference
 
@@ -12,7 +12,6 @@ Ticker.
   renderItem={(item) => <Item {...item} />}
   pixelsPerFrame={10}
 />
-
 ```
 
 ### Props
@@ -26,6 +25,7 @@ Ticker.
 ## Usage
 
 ### Creating a News Ticker from an RSS Feed.
+
 ```js
 import { render, Crawl, useCaspar, useRssFeed } from '@nxtedition/graphics-kit'
 
@@ -34,14 +34,14 @@ function NewsTicker() {
   const feed = useRssFeed('https://feeds.simplecast.com/54nAGcIl')
 
   return (
-    <div className='news-ticker'>
-      <div className='label'>{feed?.title}</div>
-      <div className='content'>
+    <div className="news-ticker">
+      <div className="label">{feed?.title}</div>
+      <div className="content">
         <Crawl
           play={isPlaying}
           items={feed?.items?.slice(0, 10)}
           renderItem={({ id, title }) => (
-            <div key={id} className='item'>
+            <div key={id} className="item">
               {title}
             </div>
           )}

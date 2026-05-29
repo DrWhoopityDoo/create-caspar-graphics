@@ -17,11 +17,11 @@ const FramerMotionExample = () => {
         }}
         animate={{
           opacity: 1,
-          y: 0
+          y: 0,
         }}
         exit={{
           opacity: 0,
-          y: 50
+          y: 50,
         }}
       >
         {name}
