@@ -1,0 +1,12 @@
+# Dependencies
+node_modules
+
+# Build output
+build
+dist
+.next
+.vercel
+
+# Generated / vendored files we don't want to reformat
+package-lock.json
+CHANGELOG.md
