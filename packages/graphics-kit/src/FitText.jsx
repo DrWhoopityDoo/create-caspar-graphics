@@ -30,7 +30,7 @@ export const FitText = ({
       style={{
         ...style,
         fontSize,
-        overflow: 'hidden'
+        overflow: 'hidden',
       }}
       {...props}
     >

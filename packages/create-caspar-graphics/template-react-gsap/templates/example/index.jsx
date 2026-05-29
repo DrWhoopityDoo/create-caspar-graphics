@@ -8,10 +8,10 @@ const GsapExample = () => {
   return (
     <GsapTimeline
       hide={!name}
-      onPlay={timeline => {
+      onPlay={(timeline) => {
         timeline.from('#name', { y: 50, opacity: 0 })
       }}
-      onStop={timeline => {
+      onStop={(timeline) => {
         timeline.to('#name', { y: 50, opacity: 0 })
       }}
     >

@@ -20,7 +20,7 @@ export const useAnimatedChange = (nextValue, outTween, inTween) => {
       .timeline({
         onComplete: () => {
           setCurrValue(nextValue)
-        }
+        },
       })
       .to(currRef.current, outTween)
       .to(nextRef.current, inTween, 0)
@@ -36,6 +36,6 @@ export const useAnimatedChange = (nextValue, outTween, inTween) => {
 
   return [
     { value: currValue || nextValue, ref: currRef },
-    { value: nextValue, ref: nextRef }
+    { value: nextValue, ref: nextRef },
   ]
 }

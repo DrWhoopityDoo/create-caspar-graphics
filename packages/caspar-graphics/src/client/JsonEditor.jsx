@@ -4,7 +4,7 @@ import JSON5 from 'json5'
 
 export const JsonEditor = forwardRef(function JsonEditor(
   { value, onChange },
-  forwardedRef
+  forwardedRef,
 ) {
   const ref = useRef()
   const [editor, setEditor] = useState()
@@ -21,9 +21,9 @@ export const JsonEditor = forwardRef(function JsonEditor(
           console.warn('Invalid JSON', err)
           return null
         }
-      }
+      },
     }),
-    [editor]
+    [editor],
   )
 
   return (
@@ -31,7 +31,7 @@ export const JsonEditor = forwardRef(function JsonEditor(
       ref={ref}
       style={{
         opacity: editor ? 1 : 0,
-        height: 20 + stringified.split('\n').length * 18
+        height: 20 + stringified.split('\n').length * 18,
       }}
     >
       <Editor
@@ -57,13 +57,13 @@ export const JsonEditor = forwardRef(function JsonEditor(
           scrollBeyondLastColumn: false,
           snippetSuggestions: 'none',
           lightbulb: {
-            enabled: false
+            enabled: false,
           },
           minimap: {
-            enabled: false
-          }
+            enabled: false,
+          },
         }}
-        beforeMount={monaco => {
+        beforeMount={(monaco) => {
           const theme = {
             base: 'vs-dark',
             inherit: false,
@@ -74,16 +74,20 @@ export const JsonEditor = forwardRef(function JsonEditor(
               { token: 'string.key.json', foreground: '73daca' },
               { token: 'string.value.json', foreground: '96c466' },
               { token: 'string', foreground: 'fafafa' },
-              { token: 'keyword.json', foreground: 'fd9d63', fontStyle: 'bold' }
+              {
+                token: 'keyword.json',
+                foreground: 'fd9d63',
+                fontStyle: 'bold',
+              },
             ],
             colors: {
               'editor.background': '#151718',
-              'editor.foreground': '#fafafa'
-            }
+              'editor.foreground': '#fafafa',
+            },
           }
           monaco.editor.defineTheme('custom', theme)
         }}
-        onMount={editor => {
+        onMount={(editor) => {
           setEditor(editor)
         }}
         onChange={(value) => {

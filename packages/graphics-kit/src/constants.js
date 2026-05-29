@@ -4,5 +4,5 @@ export const States = {
   playing: 2,
   paused: 3,
   stopped: 4,
-  removed: 5
+  removed: 5,
 }

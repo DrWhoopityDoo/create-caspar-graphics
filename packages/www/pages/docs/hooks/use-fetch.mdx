@@ -20,6 +20,7 @@ function MyGraphic() {
 ```
 
 ### Parameters
+
 - `url`: The url to the data you want to fetch.
 - **optional** `options`: An object with the options for the request:
   - **optional** `interval`: A number specifying how often a request will be made (in seconds). If empty only one request will be made.
@@ -28,6 +29,7 @@ function MyGraphic() {
 ### Returns
 
 `useFetch` returns an object with:
+
 - `data`: The data returned by the response.
 - `error`: error thrown by `fetch`.
 - `isLoading`: A boolean indicating if there's an ongoing request.
@@ -42,17 +44,13 @@ Call `useFetch` at the top level of your component to fetch data from an externa
 import { useFetch } from '@nxtedition/graphics-kit'
 
 function MyGraphic() {
-  const { data, isLoading }= useFetch("https://swapi.dev/api/people/1/")
+  const { data, isLoading } = useFetch('https://swapi.dev/api/people/1/')
 
   if (isLoading) {
     return null
   }
 
-  return (
-    <div>
-      {data?.name}
-    </div>
-  )
+  return <div>{data?.name}</div>
 }
 ```
 
@@ -64,16 +62,14 @@ Call `useFetch` at the top level of your component to fetch data from an externa
 import { useFetch } from '@nxtedition/graphics-kit'
 
 function MyGraphic() {
-  const { data, isLoading } = useFetch("https://swapi.dev/api/people/1/", { interval: 30 })
+  const { data, isLoading } = useFetch('https://swapi.dev/api/people/1/', {
+    interval: 30,
+  })
 
   if (isLoading) {
     return null
   }
 
-  return (
-    <div>
-      {data?.name}
-    </div>
-  )
+  return <div>{data?.name}</div>
 }
 ```

@@ -15,8 +15,8 @@ export const useRssFeed = (url, transformFn) => {
     async function fetchData() {
       try {
         const data = await fetch(url)
-          .then(res => res.text())
-          .then(text => parseFeed(text))
+          .then((res) => res.text())
+          .then((text) => parseFeed(text))
 
         if (!isDisposed) {
           setData(data)

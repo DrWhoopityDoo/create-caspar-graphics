@@ -3,7 +3,7 @@ import {
   render,
   FramerMotion,
   useCasparData,
-  useFont
+  useFont,
 } from '@nxtedition/graphics-kit'
 import { motion } from 'framer-motion'
 import exoVF from './Exo-VariableFont_wght.ttf'
@@ -16,13 +16,13 @@ const CustomFontExample = () => {
 
   // This is a variable font, so we only need to load one file for all styles.
   const exo = useFont({ src: exoVF })
-  
+
   // Here we have each font style as a separate file, so we need to specify them individually.
   const roboto = useFont({
     src: [
       { path: robotoCondensedRegular, weight: '400' },
-      { path: robotoCondensedBold, weight: '700' }
-    ]
+      { path: robotoCondensedBold, weight: '700' },
+    ],
   })
 
   return (
@@ -33,15 +33,15 @@ const CustomFontExample = () => {
         style={exo.style}
         initial={{
           opacity: 0,
-          y: 50
+          y: 50,
         }}
         animate={{
           opacity: 1,
-          y: 0
+          y: 0,
         }}
         exit={{
           opacity: 0,
-          y: 50
+          y: 50,
         }}
       >
         <div className="name">{name}</div>

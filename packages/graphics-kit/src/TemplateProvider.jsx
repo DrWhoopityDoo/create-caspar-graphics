@@ -173,7 +173,7 @@ export const TemplateProvider = ({
         safeToRemove,
         delayPlay,
         size: windowSize,
-        addEventListener
+        addEventListener,
       }}
     >
       {state !== States.removed ? (

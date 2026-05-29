@@ -4,17 +4,17 @@ import commonjs from '@rollup/plugin-commonjs'
 import pkg from './package.json'
 
 const config = {
-  input: 'src/index.js'
+  input: 'src/index.js',
 }
 
 const external = [
   ...Object.keys(pkg.dependencies || {}),
-  ...Object.keys(pkg.peerDependencies || {})
+  ...Object.keys(pkg.peerDependencies || {}),
 ]
 
 const plugins = [
   resolve({
-    extensions: ['.mjs', '.js', '.jsx', '.tsx', '.ts', '.json', '.node']
+    extensions: ['.mjs', '.js', '.jsx', '.tsx', '.ts', '.json', '.node'],
   }),
   commonjs(),
   babel({
@@ -23,24 +23,24 @@ const plugins = [
         '@babel/preset-env',
         {
           targets: {
-            esmodules: true
-          }
-        }
+            esmodules: true,
+          },
+        },
       ],
-      '@babel/preset-react'
+      '@babel/preset-react',
     ],
-    babelHelpers: 'bundled'
-  })
+    babelHelpers: 'bundled',
+  }),
 ]
 
 const cjs = Object.assign({}, config, {
   output: {
     file: `dist/${pkg.name}.cjs.js`,
     format: 'cjs',
-    exports: 'named'
+    exports: 'named',
   },
   plugins,
-  external
+  external,
 })
 
 const es = Object.assign({}, config, {
@@ -49,10 +49,10 @@ const es = Object.assign({}, config, {
     exports: 'named',
     preserveModules: true,
     preserveModulesRoot: 'src',
-    dir: 'dist/es'
+    dir: 'dist/es',
   },
   plugins,
-  external
+  external,
 })
 
 export default [cjs, es]

@@ -3,7 +3,7 @@ import React, {
   useState,
   useEffect,
   useLayoutEffect,
-  useId
+  useId,
 } from 'react'
 import FontFaceObserver from 'fontfaceobserver'
 import { useDelayPlay } from './use-caspar'
@@ -22,13 +22,13 @@ export const useFontObserver = (...args) => {
 
     Promise.all(
       fonts.map(({ family, ...opts }) =>
-        new FontFaceObserver(family, opts).load()
-      )
+        new FontFaceObserver(family, opts).load(),
+      ),
     )
       .then(() => {
         setLoaded(true)
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('Unable to load font:', err)
       })
 
@@ -46,10 +46,7 @@ function convertToISO10646(inputString) {
     const charCode = inputString.charCodeAt(i)
     if (charCode > 127) {
       // Convert non-ASCII characters to Unicode escape sequences
-      result += `\\u${charCode
-        .toString(16)
-        .toUpperCase()
-        .padStart(4, '0')}`
+      result += `\\u${charCode.toString(16).toUpperCase().padStart(4, '0')}`
     } else {
       result += inputString[i]
     }
@@ -75,11 +72,11 @@ export function useFont({ name, src, weight, style }) {
         fonts.map(({ path, weight, style }) => {
           const fontFile = new FontFace(fontName, `url(${path})`, {
             weight,
-            style
+            style,
           })
           document.fonts.add(fontFile)
           return fontFile.load()
-        })
+        }),
       )
       resume(fontFaces[0].family)
     }
@@ -92,6 +89,6 @@ export function useFont({ name, src, weight, style }) {
   }, [key, weight, style, resume])
 
   return {
-    style: { fontFamily: font, visibility: font ? 'visible' : 'hidden' }
+    style: { fontFamily: font, visibility: font ? 'visible' : 'hidden' },
   }
 }

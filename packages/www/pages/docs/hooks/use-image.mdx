@@ -22,30 +22,37 @@ function MyGraphic() {
 ```
 
 ### Parameters
+
 - `src`: The path to the image you want to preload.
 
 ### Returns
 
 `useImage` returns null while loading, and when ready it returns an object with:
-- `src`: The same path you sent as a parameter. 
+
+- `src`: The same path you sent as a parameter.
 
 ## Usage
 
 ### Wait for the image to load before showing it
 
-Call `useImage` at the top level of your component to get a pre-loaded path back. 
+Call `useImage` at the top level of your component to get a pre-loaded path back.
 
 ```js
 import { useImage } from '@nxtedition/graphics-kit'
 
 function MyGraphic() {
-  const image = useImage({ src: 'https://images.pexels.com/photos/13234873/pexels-photo-13234873.jpeg' })
+  const image = useImage({
+    src: 'https://images.pexels.com/photos/13234873/pexels-photo-13234873.jpeg',
+  })
 
   return (
     <FramerMotion>
-      <motion.img src={image?.src} initial={{ scale: 0 }} animate={{ scale: 1 }} />
+      <motion.img
+        src={image?.src}
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+      />
     </FramerMotion>
   )
 }
 ```
-

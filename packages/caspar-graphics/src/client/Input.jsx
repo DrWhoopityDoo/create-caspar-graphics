@@ -9,7 +9,7 @@ export const Input = ({ type = 'text', id, label, onChange, ...props }) => {
         className={styles.input}
         type={type}
         id={id}
-        onChange={evt => {
+        onChange={(evt) => {
           onChange(evt.target.value)
         }}
         {...props}

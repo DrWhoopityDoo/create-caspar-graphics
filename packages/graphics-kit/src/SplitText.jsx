@@ -1,7 +1,9 @@
 import React, { memo, useRef, useLayoutEffect } from 'react'
 
 export const SplitText = ({ value, ...props }) => {
-  return value ? <SplitTextPrimitive key={value} value={value} {...props} /> : null
+  return value ? (
+    <SplitTextPrimitive key={value} value={value} {...props} />
+  ) : null
 }
 
 const SplitTextPrimitive = memo(
@@ -12,7 +14,7 @@ const SplitTextPrimitive = memo(
       const lines = [[]]
       let top
 
-      ref.current.childNodes?.forEach(el => {
+      ref.current.childNodes?.forEach((el) => {
         if (el.offsetTop > top) {
           lines.push([el.innerText])
         } else {
@@ -55,5 +57,5 @@ const SplitTextPrimitive = memo(
         ))}
       </div>
     )
-  }
+  },
 )
